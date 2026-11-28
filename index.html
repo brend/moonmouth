@@ -3,11 +3,102 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Orb Game</title>
+    <meta name="theme-color" content="#0d0c12" />
+    <meta name="description" content="An orbital arcade game about dentistry at a very unsafe distance." />
+    <title>Moonmouth — Orbital Arcade</title>
+    <link rel="icon" href="./src/assets/favicon.png" type="image/png" />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <main id="container"></main>
+    <main class="cabinet" id="container">
+      <header class="masthead">
+        <a href="./" class="brand" aria-label="Moonmouth home">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="8" stroke="currentColor" stroke-width="1.5"/>
+            <ellipse cx="16" cy="16" rx="14" ry="5" transform="rotate(-35 16 16)" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="24.5" cy="7.5" r="2" fill="currentColor"/>
+          </svg>
+          <span>Orb <span class="brand-light">Arcade</span></span>
+        </a>
+        <div class="top-actions">
+          <div class="best"><span>Best</span> <b id="best-score">000000</b></div>
+          <button class="sound" id="sound" type="button" aria-label="Sound" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M3.5 9h4L12 5v14l-4.5-4h-4z" stroke-linejoin="round"/>
+              <path class="sound-waves" d="M15 9a4.2 4.2 0 0 1 0 6m2.5-8.5a7.8 7.8 0 0 1 0 11" stroke-linecap="round"/>
+              <path class="sound-off" d="m15.5 10 4 4m0-4-4 4" stroke-linecap="round"/>
+            </svg>
+            <span id="sound-caption">Sound on</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="stage" id="stage" data-mode="title" aria-label="Moonmouth arcade cabinet">
+        <div class="playfield" id="playfield"></div>
+        <div class="title-screen" id="title-screen">
+          <div class="title-heading">
+            <p class="eyebrow"><span class="status-light"></span> Deep Space Dental</p>
+            <h1><span>Moon</span><span>Mouth</span></h1>
+          </div>
+          <div class="title-action">
+            <p>The Moon lost its teeth.<br>You've been sent to get them back.</p>
+            <button class="primary" id="start" type="button">
+              Start shift <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
+        <div class="hud" id="hud" hidden>
+          <div class="hud-left">
+            <div class="readout"><span>Shift</span><b id="shift">01/03</b></div>
+            <div class="readout"><span>Teeth</span><b id="teeth">00/06</b></div>
+            <div class="readout score"><span>Score</span><b id="score">000000</b></div>
+          </div>
+          <div class="hud-right">
+            <div class="readout"><span>Hull</span><b class="hull" id="hull" aria-label="3 hull remaining"><i></i><i></i><i></i></b></div>
+            <div class="readout clock"><span>Time</span><b id="time">38</b></div>
+            <button type="button" class="pause" id="pause" aria-label="Pause game" title="Pause (Esc)">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="game-message" id="game-message" aria-live="polite" hidden>
+          <span id="game-message-label"></span><b id="game-message-title"></b>
+        </div>
+        <div class="results" id="results" hidden>
+          <div class="results-card">
+            <p class="eyebrow" id="result-label"><span class="status-light"></span><span></span></p>
+            <h2 id="result-title"></h2>
+            <p class="result-copy" id="result-copy"></p>
+            <div class="result-actions">
+              <button class="primary" type="button" id="result-action"></button>
+              <button class="secondary" type="button" id="home">Title screen</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="touch-controls" id="touch-controls" hidden>
+          <button type="button" data-turn="-1" aria-label="Turn counterclockwise">←</button>
+          <button type="button" data-turn="1" aria-label="Turn clockwise">→</button>
+          <button type="button" class="touch-pulse" id="touch-pulse" aria-label="Fire gravity pulse">Pulse</button>
+        </div>
+        <div class="stage-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </section>
+
+      <footer class="flight-deck">
+        <div class="controls" id="flight-instructions" aria-label="Flight controls">
+          <span class="controls-heading">Flight controls</span>
+          <span class="desktop-keys"><kbd>←</kbd><kbd>→</kbd> or mouse <strong>Steer</strong></span>
+          <span class="desktop-keys"><kbd>Space</kbd> <strong>Pulse</strong></span>
+          <span class="desktop-keys"><kbd>Esc</kbd> <strong>Pause</strong></span>
+          <span class="touch-keys">Drag to steer · Pulse to collect</span>
+        </div>
+        <div class="status" id="status">
+          <span class="status-light"></span><span id="status-label">Awaiting launch</span>
+          <span class="pulse-meter" id="pulse-meter" hidden><i></i></span>
+        </div>
+      </footer>
+    </main>
     <script type="module" src="./src/main.ts"></script>
   </body>
 </html>
